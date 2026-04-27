@@ -16,7 +16,7 @@ The course should add a weekly low-stakes code-writing workshop focused on build
 
 ## The Data
 
-We used the anonymized COMP110 student survey, which collected responses from students in the course on a wide range of topics including their prior experience, perceptions of difficulty, and use of course resources.
+We used the anonymized COMP110 student survey, which collected responses from 764 students in the course on a wide range of topics including their prior experience, perceptions of difficulty, and use of course resources.
 
 The columns most relevant to our analysis were:
 
@@ -32,29 +32,41 @@ The columns most relevant to our analysis were:
 
 We started by looking at how prior experience is distributed across our class — to see what mix of students COMP110 is actually serving.
 
-*[Chart 1 — bar chart of student count by prior experience level — will be inserted here once analysis is run]*
+<img src="/ex09/static/imgs/chart1_count.png" alt="Bar chart of student count by prior programming experience" width="700"/>
+
+The chart confirms what our `count` results showed: the overwhelming majority of students enter COMP110 with little to no prior programming experience — 478 of 764 (~62%) report less than a month of prior coding. This matters because any intervention targeted at this group would benefit the largest possible share of the class.
 
 ### Difficulty by Prior Experience
 
-Next, we looked at how students with different levels of prior experience rated the course's difficulty.
+Next, we looked at how students with different levels of prior experience rated the course's difficulty using a box plot.
 
-*[Chart 2 — box plot of difficulty by prior experience — will be inserted here]*
+<img src="/ex09/static/imgs/chart2_difficulty.png" alt="Box plot of difficulty rating by prior experience" width="700"/>
+
+The trend is clear and monotonic: the median difficulty rating drops as prior experience increases. Students with no prior experience report a median difficulty of 5/7 (between Difficult and Very Difficult), while students with over 2 years of experience report a median of 2/7 (Easy) — a 3-point gap on a 7-point scale.
 
 ### Understanding by Prior Experience
 
-We then compared how much students felt they understood the material, broken down by their prior experience level.
+We then looked at the inverse: how much students felt they understood the material.
 
-*[Chart 3 — bar plot of understanding by prior experience — will be inserted here]*
+<img src="/ex09/static/imgs/chart3_understanding.png" alt="Bar plot of understanding rating by prior experience" width="700"/>
+
+Understanding scores follow the opposite trend, as expected: students with no prior experience average 4.0/7, while students with over 2 years average 5.9/7. The pattern increases steadily across every experience tier.
 
 ### Office Hours Use by Prior Experience
 
-Finally, we examined whether less experienced students rely on office hours more often than their peers.
+Finally, we examined whether students with less prior experience rely on office hours more often.
 
-*[Chart 4 — violin plot of office hours visits by prior experience — will be inserted here]*
+<img src="/ex09/static/imgs/chart4_oh_visits.png" alt="Violin plot of office hours visits by prior experience" width="700"/>
+
+Students with no prior experience average **1.17 office hours visits per assignment** — roughly **2.5 times more** than students with over 2 years of experience (0.47 visits). The shape of the violins also shows that newer students have a much wider distribution that extends to 4+ visits per assignment, while experienced students tightly cluster near zero.
 
 ## Conclusion
 
-*[Conclusion will be filled in after the analysis is complete. It will summarize what the data showed, identify potential trade-offs of adding a code-writing workshop, and suggest extensions or future work for refining the idea.]*
+The data clearly supports the idea that COMP110 should add a regular, low-stakes code-writing workshop focused on building problem-solving intuition for students with little to no prior programming experience. Across every metric we examined — difficulty, understanding, and office hours use — students entering with no prior experience reported a meaningfully different course experience than students with significant prior experience. Given that this group represents ~62% of the class, an intervention targeted at building coding intuition for newer programmers would benefit the largest possible share of students.
+
+**Potential costs and trade-offs.** Adding a weekly workshop is not free — it requires TA time, planning, and material development, all of which are constrained resources during a semester. Mandatory attendance could feel patronizing to students with prior experience and force them into a session that does not benefit them; an opt-in approach would mitigate this. Workshops are also only effective if students actually attend, and students already overwhelmed with COMP110 plus other coursework may not have the bandwidth to add another weekly commitment.
+
+**Extensions and future work.** Several refinements would strengthen this idea. Future surveys should ask students directly whether they would attend an optional code-writing workshop. A small pilot study could test the workshop with a subset of students for one semester and compare quiz/final performance against a control group. The analysis could also be extended by combining `prior_exp` with `ap_principles`, `ap_a`, and `prior_time` into a more holistic "preparedness score" — that might reveal even sharper distinctions. Finally, while our data shows newer students struggle more, it does not directly prove a workshop would close that gap; a properly designed experiment would be needed to confirm causation rather than correlation.
 
 ---
 
